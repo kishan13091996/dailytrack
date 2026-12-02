@@ -1,0 +1,266 @@
+{
+ "male": {
+  "plans": [
+   {
+    "id": "plan-loss-home",
+    "title": "Weight Loss \u00b7 Home",
+    "sub": "Weekly day-wise plan",
+    "pages": 16,
+    "kb": 548,
+    "goal": "loss",
+    "place": "home"
+   },
+   {
+    "id": "plan-loss-gym",
+    "title": "Weight Loss \u00b7 Gym",
+    "sub": "Weekly day-wise plan",
+    "pages": 16,
+    "kb": 552,
+    "goal": "loss",
+    "place": "gym"
+   },
+   {
+    "id": "plan-fit-home",
+    "title": "Stay Fit \u00b7 Home",
+    "sub": "Weekly day-wise plan",
+    "pages": 16,
+    "kb": 546,
+    "goal": "fit",
+    "place": "home"
+   },
+   {
+    "id": "plan-fit-gym",
+    "title": "Stay Fit \u00b7 Gym",
+    "sub": "Weekly day-wise plan",
+    "pages": 16,
+    "kb": 550,
+    "goal": "fit",
+    "place": "gym"
+   },
+   {
+    "id": "plan-gain-home",
+    "title": "Weight Gain \u00b7 Home",
+    "sub": "Weekly day-wise plan",
+    "pages": 16,
+    "kb": 490,
+    "goal": "gain",
+    "place": "home"
+   },
+   {
+    "id": "plan-gain-gym",
+    "title": "Weight Gain \u00b7 Gym",
+    "sub": "Weekly day-wise plan",
+    "pages": 16,
+    "kb": 525,
+    "goal": "gain",
+    "place": "gym"
+   }
+  ],
+  "muscle": [
+   {
+    "id": "muscle-chest",
+    "title": "Chest & Triceps",
+    "sub": "Push strength",
+    "pages": 3,
+    "kb": 214,
+    "a": "#EA580C",
+    "b": "#FB923C"
+   },
+   {
+    "id": "muscle-shoulders",
+    "title": "Shoulders & Arms",
+    "sub": "Sculpt the upper body",
+    "pages": 3,
+    "kb": 210,
+    "a": "#D97706",
+    "b": "#F59E0B"
+   },
+   {
+    "id": "muscle-back",
+    "title": "Back & Posture",
+    "sub": "Pull strength",
+    "pages": 3,
+    "kb": 215,
+    "a": "#1D4ED8",
+    "b": "#38BDF8"
+   },
+   {
+    "id": "muscle-legs",
+    "title": "Legs & Glutes",
+    "sub": "Lower-body power",
+    "pages": 4,
+    "kb": 241,
+    "a": "#7E22CE",
+    "b": "#C084FC"
+   },
+   {
+    "id": "muscle-core",
+    "title": "Core & Abs",
+    "sub": "Stability and strength",
+    "pages": 3,
+    "kb": 202,
+    "a": "#BE123C",
+    "b": "#FB7185"
+   },
+   {
+    "id": "muscle-cardio",
+    "title": "Cardio & Fat Burn",
+    "sub": "Heart-rate raisers",
+    "pages": 3,
+    "kb": 213,
+    "a": "#DC2626",
+    "b": "#F97316"
+   },
+   {
+    "id": "muscle-mobility",
+    "title": "Warm-up & Mobility",
+    "sub": "Prepare and recover",
+    "pages": 4,
+    "kb": 225,
+    "a": "#047857",
+    "b": "#34D399"
+   },
+   {
+    "id": "muscle-fullbody",
+    "title": "Full-Body Starter",
+    "sub": "Beginner friendly",
+    "pages": 4,
+    "kb": 234,
+    "a": "#6C4DF6",
+    "b": "#B06AB3"
+   }
+  ]
+ },
+ "female": {
+  "plans": [
+   {
+    "id": "plan-loss-home",
+    "title": "Weight Loss \u00b7 Home",
+    "sub": "Weekly day-wise plan",
+    "pages": 16,
+    "kb": 550,
+    "goal": "loss",
+    "place": "home"
+   },
+   {
+    "id": "plan-loss-gym",
+    "title": "Weight Loss \u00b7 Gym",
+    "sub": "Weekly day-wise plan",
+    "pages": 16,
+    "kb": 553,
+    "goal": "loss",
+    "place": "gym"
+   },
+   {
+    "id": "plan-fit-home",
+    "title": "Stay Fit \u00b7 Home",
+    "sub": "Weekly day-wise plan",
+    "pages": 16,
+    "kb": 548,
+    "goal": "fit",
+    "place": "home"
+   },
+   {
+    "id": "plan-fit-gym",
+    "title": "Stay Fit \u00b7 Gym",
+    "sub": "Weekly day-wise plan",
+    "pages": 16,
+    "kb": 550,
+    "goal": "fit",
+    "place": "gym"
+   },
+   {
+    "id": "plan-gain-home",
+    "title": "Weight Gain \u00b7 Home",
+    "sub": "Weekly day-wise plan",
+    "pages": 16,
+    "kb": 493,
+    "goal": "gain",
+    "place": "home"
+   },
+   {
+    "id": "plan-gain-gym",
+    "title": "Weight Gain \u00b7 Gym",
+    "sub": "Weekly day-wise plan",
+    "pages": 16,
+    "kb": 523,
+    "goal": "gain",
+    "place": "gym"
+   }
+  ],
+  "muscle": [
+   {
+    "id": "muscle-chest",
+    "title": "Chest & Triceps",
+    "sub": "Push strength",
+    "pages": 3,
+    "kb": 214,
+    "a": "#EA580C",
+    "b": "#FB923C"
+   },
+   {
+    "id": "muscle-shoulders",
+    "title": "Shoulders & Arms",
+    "sub": "Sculpt the upper body",
+    "pages": 3,
+    "kb": 210,
+    "a": "#D97706",
+    "b": "#F59E0B"
+   },
+   {
+    "id": "muscle-back",
+    "title": "Back & Posture",
+    "sub": "Pull strength",
+    "pages": 3,
+    "kb": 215,
+    "a": "#1D4ED8",
+    "b": "#38BDF8"
+   },
+   {
+    "id": "muscle-legs",
+    "title": "Legs & Glutes",
+    "sub": "Lower-body power",
+    "pages": 4,
+    "kb": 242,
+    "a": "#7E22CE",
+    "b": "#C084FC"
+   },
+   {
+    "id": "muscle-core",
+    "title": "Core & Abs",
+    "sub": "Stability and strength",
+    "pages": 3,
+    "kb": 202,
+    "a": "#BE123C",
+    "b": "#FB7185"
+   },
+   {
+    "id": "muscle-cardio",
+    "title": "Cardio & Fat Burn",
+    "sub": "Heart-rate raisers",
+    "pages": 3,
+    "kb": 213,
+    "a": "#DC2626",
+    "b": "#F97316"
+   },
+   {
+    "id": "muscle-mobility",
+    "title": "Warm-up & Mobility",
+    "sub": "Prepare and recover",
+    "pages": 4,
+    "kb": 225,
+    "a": "#047857",
+    "b": "#34D399"
+   },
+   {
+    "id": "muscle-fullbody",
+    "title": "Full-Body Starter",
+    "sub": "Beginner friendly",
+    "pages": 4,
+    "kb": 234,
+    "a": "#6C4DF6",
+    "b": "#B06AB3"
+   }
+  ]
+ }
+}

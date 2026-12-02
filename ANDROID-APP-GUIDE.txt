@@ -1,0 +1,55 @@
+DAILY TRACK - ANDROID APP (APK) GUIDE
+=====================================
+
+WHAT YOU GET
+- A real Android app. Your data lives inside the app, so "clear browser history" can no longer wipe it.
+- After every change the app also writes a file to your phone:  Documents/DailyTrack/dailytrack-data.json
+- Uninstalling the app deletes the data inside it, but this file is a safe copy. Reinstall, tap "Restore from a saved file", pick it, done.
+- iPhone/iOS: needs a Mac and a paid Apple Developer account, so for now Android only. Keep using the web/PWA version on iPhone. The project is set up so iOS can be added later.
+
+IMPORTANT HONEST NOTES
+- Built and tested here: the app code, save and restore logic (with a simulated phone). Not tested on a real phone, because the APK is built on GitHub, not here. Install it, try Save and Restore once with test data first.
+- Android 11+ is strict: after an uninstall the system may hide the old file from the new app. That is why Restore uses a file picker (you choose the file yourself, it always works).
+- SAFEST HABIT: now and then copy dailytrack-data.json to Google Drive or email it to yourself. Before uninstalling always do this.
+- Your existing web data does NOT move automatically (browser storage and the app are separate). In the web version tap Settings > Export backup, move the file to the phone, then in the app use Restore from a saved file.
+
+PART 1 - PUT THE FILES IN GITHUB (once)
+1. Unzip dailytrack-android-v2.5.zip. Copy EVERYTHING inside into your repo folder (replace index.html, keep other files). New items: android/, scripts/, package.json, package-lock.json, capacitor.config.json, .github/, .gitignore, ANDROID-APP-GUIDE.txt.
+   Tip: the ".github" folder is hidden on some systems - make sure it is included.
+2. Commit and push to the main branch (GitHub Desktop, git, or upload on github.com).
+3. Web app also needs sw.js and pdf/ from the earlier delivery if not already deployed.
+
+PART 2 - ADD THE SIGNING KEY (once)
+The same key must be used for every future build, otherwise Android refuses to update the app and you would have to uninstall (losing data).
+1. Open YOUR-SECRETS-KEEP-PRIVATE.txt (NOT inside the repo - keep it private, back it up).
+2. On github.com open your repo > Settings > Secrets and variables > Actions > New repository secret. Create 4 secrets:
+   ANDROID_KEYSTORE_BASE64   (paste whole content of ANDROID_KEYSTORE_BASE64.txt)
+   ANDROID_KEYSTORE_PASSWORD
+   ANDROID_KEY_ALIAS         (dailytrack)
+   ANDROID_KEY_PASSWORD
+3. Also store dailytrack.keystore somewhere safe (Drive). Never commit it.
+
+PART 3 - BUILD THE APK (takes about 5-8 minutes)
+1. Repo > Actions tab > "Build Android APK" > Run workflow > Run workflow (green button). If Actions asks to be enabled, enable it.
+2. Wait for the green tick. If it is red, open it and send me the error text.
+3. Repo main page > Releases (right side) > newest "Daily Track Android build" > download DailyTrack.apk.
+   (Repo must be public, or you must be logged in to GitHub on the phone.)
+
+PART 4 - INSTALL ON THE PHONE
+1. Open the Releases page in the phone browser and download DailyTrack.apk.
+2. Tap the downloaded file. Android asks to allow "Install unknown apps" for that browser: allow, go back, tap Install. If Play Protect warns, choose "Install anyway" (the app is signed by you, not the Play Store).
+3. Open Daily Track. First start: choose "Restore from file" if you have a backup, otherwise start fresh.
+4. Allow file access if asked (older Android versions only).
+5. Settings > "Phone storage (this app)" shows the status of the auto-save.
+
+PART 5 - UPDATING LATER
+Run the workflow again, download the new APK, install OVER the old app (do not uninstall). Data stays.
+
+PART 6 - UNINSTALL / NEW PHONE / REINSTALL
+1. Before uninstalling: Settings > Save a copy now. Then copy Documents/DailyTrack/dailytrack-data.json to Drive/email.
+2. Install the APK again. At the welcome question pick "Restore from file" (or later Settings > Restore from a saved file) and choose the file. Check the summary and confirm.
+3. If the file name has a date in it (dailytrack-data-2026...json), that is the newest copy created after a reinstall - use that one.
+
+WHAT STILL NEEDS INTERNET
+Google Fonts and the PDF report maker (jsPDF) load online. PDF guides, habits, finance etc. work offline. Exports and reports are saved to Documents/DailyTrack/Exports, guides you tap Save on go to Documents/DailyTrack/Guides.
+The app lock password is not part of the backup (it stays on the device); set it again after reinstalling.

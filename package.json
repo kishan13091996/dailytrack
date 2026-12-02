@@ -1,0 +1,18 @@
+{
+  "name": "daily-track-android",
+  "version": "2.5.0",
+  "private": true,
+  "description": "Android wrapper for the Daily Track web app",
+  "scripts": {
+    "prepare:www": "node scripts/prepare-www.js",
+    "sync": "npm run prepare:www && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor-community/file-opener": "^8.0.1",
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/cli": "^8.6.3",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/filesystem": "^8.1.6",
+    "@capawesome/capacitor-file-picker": "^8.1.1"
+  }
+}

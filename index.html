@@ -454,6 +454,24 @@ body.locked .fab,body.locked .srch{display:none}
 /* v2.3 · Fitness plan */
 .moretools{grid-template-columns:repeat(5,1fr);gap:8px}
 .mt{padding:12px 2px}.mt b{font-size:11px}
+.ghero{margin-bottom:14px;background:color-mix(in srgb,var(--primary) 9%,var(--card))}
+.ghero p{margin:4px 0 0;color:var(--muted);font-size:14px;line-height:1.4}
+.gsec{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:18px 2px 10px}
+.gsec span{font-size:12px;background:var(--fill);padding:2px 9px;border-radius:999px}
+.ggrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gcard{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--sep);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);min-width:0}
+.gcard.rec{grid-column:1/-1;flex-direction:row;border-color:color-mix(in srgb,var(--primary) 45%,transparent)}
+.gcard.rec .gt{width:46%;flex:none}
+.gcard.rec .gb{display:flex;flex-direction:column;justify-content:center}
+.gbadge{position:absolute;z-index:2;left:8px;top:8px;background:var(--primary);color:#fff;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;letter-spacing:.02em}
+.gt{display:block;aspect-ratio:148/210;background:var(--fill)}
+.gt img{display:block;width:100%;height:100%;object-fit:cover}
+.gb{padding:10px 12px 12px;min-width:0}
+.gb b{display:block;font-size:14px;line-height:1.25}
+.gb small{display:block;color:var(--muted);font-size:12px;font-weight:600;margin-top:2px}
+.gbtn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.gbtn a{text-align:center;padding:9px 0;border-radius:12px;font-weight:700;font-size:13px;text-decoration:none;background:var(--primary);color:#fff}
+.gbtn a.alt{background:var(--fill);color:var(--primary)}
 .fpchips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}
 .fpc{display:flex;flex-direction:column;align-items:center;gap:3px;border:1px solid var(--sep);background:var(--card);color:var(--text);border-radius:18px;padding:12px 4px 10px;box-shadow:var(--shadow);font:inherit;text-align:center;min-width:0}
 .fpc:active{transform:scale(.97)}
@@ -603,7 +621,7 @@ function fixState(){
 }
 let S=load();
 fixState();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(window.__mirror)window.__mirror()};
 /* v2.1 – side storage (separate keys; never mixed into your main data) */
 const MKEY='dailytrack.meta',PKEY='dailytrack.prev';
 const getMeta=()=>{try{return JSON.parse(localStorage.getItem(MKEY)||'{}')||{}}catch(e){return{}}};
@@ -1145,7 +1163,7 @@ function makePDF(){
     doc.setPage(i);doc.setDrawColor(225,225,232);doc.setLineWidth(.25);doc.line(M,H-12,W-M,H-12);
     font(7.5);setT(GREY);doc.text('Daily Track  ·  Habits & Finance',M,H-7);doc.text(`Page ${i} of ${pc}`,W-M,H-7,{align:'right'});
   }
-  doc.save(`DailyTrack_${type==='both'?'Report':type==='habits'?'Habits':'Finance'}_${rg.from}_to_${rg.to}.pdf`);
+  {const fn=`DailyTrack_${type==='both'?'Report':type==='habits'?'Habits':'Finance'}_${rg.from}_to_${rg.to}.pdf`;if(window.IS_NATIVE)download(fn,doc.output('blob'));else doc.save(fn)}
   toast('PDF downloaded ✓');
 }
 
@@ -1303,14 +1321,16 @@ function viewSettings(){
     <input type="file" id="impfile" accept="application/json,.json" hidden>
     ${getPrev()?`<button class="btn ghost block" data-act="undoimport">Undo last import (restore previous data)</button>`:''}
     <button class="btn danger block" data-act="reset">Erase all data</button>
-    <div class="hint" style="margin:0">Everything is stored privately on this device (browser storage). Export a backup now and then so you never lose your history.</div>
+    <div class="hint" style="margin:0">${window.IS_NATIVE?'Your data is kept inside this app and copied to a file in Documents/DailyTrack automatically.':'Everything is stored privately on this device (browser storage). Export a backup now and then so you never lose your history.'}</div>
   </div></div>
+  ${window.nativeBlock?nativeBlock():''}
   ${installCard()}${aboutCard()}`;
 }
 /* ---- Install app + About ---- */
 let deferredPrompt=null;
 const isStandalone=()=>(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
 function installCard(){
+  if(window.IS_NATIVE)return '';
   const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   let body;
   if(isStandalone())body='<div class="item" style="padding:4px 0"><span>✅ Installed on this device</span></div><div class="hint" style="margin:0">You are using Daily Track as an app. It works offline too.</div>';
@@ -1325,7 +1345,7 @@ function aboutCard(){
     <div class="ab-head"><div class="ab-av">PK</div><div><small>Build &amp; Designed by</small><strong>Peddelli Kishan</strong></div></div>
     <a class="ab-row" href="mailto:peddellikishan1996@gmail.com"><span class="ab-ico">${mail}</span><span><small>Email</small><b>peddellikishan1996@gmail.com</b></span><span class="ab-go">${ICON.right}</span></a>
     <a class="ab-row" href="https://www.linkedin.com/in/peddelli-kishan" target="_blank" rel="noopener noreferrer"><span class="ab-ico in">in</span><span><small>LinkedIn</small><b>linkedin.com/in/peddelli-kishan</b></span><span class="ab-go">${ICON.right}</span></a>
-    <div class="ab-foot"><strong>Daily Track</strong> · Version 2.3<br>Habits, finance &amp; notes. Your data stays on your device.</div>
+    <div class="ab-foot"><strong>Daily Track</strong> · Version 2.5<br>Habits, finance &amp; notes. Your data stays on your device.</div>
   </div></div>`;
 }
 function habitList(){
@@ -1675,7 +1695,7 @@ function habitRows(l){
 }
 function viewHabits(){
   const t=ui.hTab||'habits',head=`<div class="title">Habit Tracker</div>`;
-  if(t==='fitness')return viewFitnessPlan();
+  if(t==='fitness')return viewFitHub();
   if(t==='review')return `${head}<p class="sub">Your week at a glance.</p>${pills('hTab',HAB_TABS,t)}${viewReview()}`;
   const l=S.logs[ui.hDate]||{};
   return `${head}<p class="sub">Tick what you completed. ✓ = done, ✗ = not done.</p>
@@ -2040,12 +2060,33 @@ function exRow(it){
   const e=it.e;
   return `<div class="exr"><div class="exfig">${fig(e.a,e.n)}<img class="exgif" alt="${esc(e.n)}" loading="lazy" decoding="async" src="exercises/${FPG}/${e.id}.gif" data-a="${e.a}" onerror="gifErr(this)" onload="this.style.opacity=1"></div><div class="exm"><div class="exh"><b>${esc(e.n)}</b><span class="exdose">${doseTxt(it)}</span></div><small>${esc(e.mu)} · ${doseSub(it)}</small><p>${esc(e.cue)}</p></div></div>`;
 }
+/* ---------- Fitness hub: illustrated PDF guides (files in /pdf/male and /pdf/female) + our own weekly plan ---------- */
+const PDFS={"male":{"plans":[{"id":"plan-loss-home","title":"Weight Loss \u00b7 Home","pages":16,"kb":548,"goal":"loss","place":"home"},{"id":"plan-loss-gym","title":"Weight Loss \u00b7 Gym","pages":16,"kb":552,"goal":"loss","place":"gym"},{"id":"plan-fit-home","title":"Stay Fit \u00b7 Home","pages":16,"kb":546,"goal":"fit","place":"home"},{"id":"plan-fit-gym","title":"Stay Fit \u00b7 Gym","pages":16,"kb":550,"goal":"fit","place":"gym"},{"id":"plan-gain-home","title":"Weight Gain \u00b7 Home","pages":16,"kb":490,"goal":"gain","place":"home"},{"id":"plan-gain-gym","title":"Weight Gain \u00b7 Gym","pages":16,"kb":525,"goal":"gain","place":"gym"}],"muscle":[{"id":"muscle-chest","title":"Chest & Triceps","sub":"Push strength","pages":3,"kb":214,"a":"#EA580C","b":"#FB923C"},{"id":"muscle-shoulders","title":"Shoulders & Arms","sub":"Sculpt the upper body","pages":3,"kb":210,"a":"#D97706","b":"#F59E0B"},{"id":"muscle-back","title":"Back & Posture","sub":"Pull strength","pages":3,"kb":215,"a":"#1D4ED8","b":"#38BDF8"},{"id":"muscle-legs","title":"Legs & Glutes","sub":"Lower-body power","pages":4,"kb":241,"a":"#7E22CE","b":"#C084FC"},{"id":"muscle-core","title":"Core & Abs","sub":"Stability and strength","pages":3,"kb":202,"a":"#BE123C","b":"#FB7185"},{"id":"muscle-cardio","title":"Cardio & Fat Burn","sub":"Heart-rate raisers","pages":3,"kb":213,"a":"#DC2626","b":"#F97316"},{"id":"muscle-mobility","title":"Warm-up & Mobility","sub":"Prepare and recover","pages":4,"kb":225,"a":"#047857","b":"#34D399"},{"id":"muscle-fullbody","title":"Full-Body Starter","sub":"Beginner friendly","pages":4,"kb":234,"a":"#6C4DF6","b":"#B06AB3"}]},"female":{"plans":[{"id":"plan-loss-home","title":"Weight Loss \u00b7 Home","pages":16,"kb":550,"goal":"loss","place":"home"},{"id":"plan-loss-gym","title":"Weight Loss \u00b7 Gym","pages":16,"kb":553,"goal":"loss","place":"gym"},{"id":"plan-fit-home","title":"Stay Fit \u00b7 Home","pages":16,"kb":548,"goal":"fit","place":"home"},{"id":"plan-fit-gym","title":"Stay Fit \u00b7 Gym","pages":16,"kb":550,"goal":"fit","place":"gym"},{"id":"plan-gain-home","title":"Weight Gain \u00b7 Home","pages":16,"kb":493,"goal":"gain","place":"home"},{"id":"plan-gain-gym","title":"Weight Gain \u00b7 Gym","pages":16,"kb":523,"goal":"gain","place":"gym"}],"muscle":[{"id":"muscle-chest","title":"Chest & Triceps","sub":"Push strength","pages":3,"kb":214,"a":"#EA580C","b":"#FB923C"},{"id":"muscle-shoulders","title":"Shoulders & Arms","sub":"Sculpt the upper body","pages":3,"kb":210,"a":"#D97706","b":"#F59E0B"},{"id":"muscle-back","title":"Back & Posture","sub":"Pull strength","pages":3,"kb":215,"a":"#1D4ED8","b":"#38BDF8"},{"id":"muscle-legs","title":"Legs & Glutes","sub":"Lower-body power","pages":4,"kb":242,"a":"#7E22CE","b":"#C084FC"},{"id":"muscle-core","title":"Core & Abs","sub":"Stability and strength","pages":3,"kb":202,"a":"#BE123C","b":"#FB7185"},{"id":"muscle-cardio","title":"Cardio & Fat Burn","sub":"Heart-rate raisers","pages":3,"kb":213,"a":"#DC2626","b":"#F97316"},{"id":"muscle-mobility","title":"Warm-up & Mobility","sub":"Prepare and recover","pages":4,"kb":225,"a":"#047857","b":"#34D399"},{"id":"muscle-fullbody","title":"Full-Body Starter","sub":"Beginner friendly","pages":4,"kb":234,"a":"#6C4DF6","b":"#B06AB3"}]}};
+function gCard(g,x,badge,accent){
+  const f='pdf/'+g+'/'+x.id,meta=x.pages+' pages · '+(x.kb>=1024?(x.kb/1024).toFixed(1)+' MB':x.kb+' KB');
+  return `<div class="gcard${badge?' rec':''}">${badge?`<span class="gbadge">${badge}</span>`:''}<a class="gt" href="${f}.pdf" target="_blank" rel="noopener" aria-label="Open ${esc(x.title)}"><img src="${f}.jpg" alt="${esc(x.title)} cover" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"></a>
+  <div class="gb"><b>${esc(x.title)}</b><small>${esc(x.sub||'Weekly day-wise plan')} · ${meta}</small>
+  <div class="gbtn"><a href="${f}.pdf" target="_blank" rel="noopener">View</a><a class="alt" href="${f}.pdf" download="${esc(x.title.replace(/[^A-Za-z0-9]+/g,'-'))}.pdf">Save</a></div></div></div>`;
+}
+function viewFitHub(){
+  const sub=ui.fSub==='plan'?'plan':'guides',info=fpInfo(),g=info.gender==='female'?'female':'male';FPG=g;
+  const head=`<div class="title">Fitness</div><p class="sub">${sub==='guides'?'Illustrated PDF guides you can view, save and print.':'Your personal week, built from your Settings.'}</p>${pills('hTab',HAB_TABS,'fitness')}${pills('fSub',[['guides','PDF guides'],['plan','My plan']],sub)}`;
+  if(sub==='plan')return head+viewFitnessPlan(true);
+  const set=PDFS[g],rec=set.plans.find(x=>x.goal===info.goal&&x.place===info.place),plans=rec?[rec].concat(set.plans.filter(x=>x!==rec)):set.plans;
+  return `${head}
+  <div class="card ghero"><b>${g==='female'?'👩':'👨'} ${g==='female'?'Female':'Male'} illustrations</b><p>Every page shows each exercise with a start and finish pose. Set your gender, goal and Home or Gym in Settings and your best-matching plan comes first.</p></div>
+  <div class="gsec">Weekly day-wise plans <span>${plans.length}</span></div>
+  <div class="ggrid">${plans.map(x=>gCard(g,x,x===rec?'Recommended for you':'')).join('')}</div>
+  <div class="gsec">Muscle target guides <span>${set.muscle.length}</span></div>
+  <div class="ggrid">${set.muscle.map(x=>gCard(g,x,'')).join('')}</div>
+  <div class="hint" style="margin:14px 2px 8px">PDFs open in your browser's viewer. Tap “Save” to keep a copy on your phone. They are original illustrations made for Daily Track. ${'General fitness guidance, not medical advice. Stop if anything hurts, and check with a doctor first if you have a health condition.'}</div>`;
+}
 const fpDay=()=>ui.fpDay!=null?+ui.fpDay:dowMon(todayStr());
 function fpWeekDone(ws){return Array.from({length:7},(_,i)=>!!((S.fp.done||{})[addDays(ws,i)]))}
 function fpChip(ico,lab,val,sub,tc){
   return `<button class="fpc" data-act="go" data-tab="settings" style="--tc:${tc}" aria-label="${lab}: ${esc(val)}. Open Settings to change"><span class="fpi">${ico}</span><small>${lab}</small><b>${esc(val)}</b>${sub?`<em>${esc(sub)}</em>`:'<em>&nbsp;</em>'}</button>`;
 }
-function viewFitnessPlan(){
+function viewFitnessPlan(noHead){
   const info=fpInfo();FPG=info.gender==='female'?'female':'male';const ws=weekStart(todayStr()),di=fpDay(),day=genDay(di,info),done=fpWeekDone(ws),date=addDays(ws,di),today=todayStr();
   const goalLbl=(FP_GOALS.find(x=>x[0]===info.goal)||[])[1],genLbl=(FP_GEN.find(x=>x[0]===info.gender)||[0,'Not set'])[1];
   const wk=PLANS[info.goal].map((t,i)=>({t,i,rest:!t[2]})),nWork=wk.filter(x=>!x.rest).length,nDone=wk.filter(x=>!x.rest&&done[x.i]).length;
@@ -2076,7 +2117,7 @@ function viewFitnessPlan(){
       <div class="card" style="margin-bottom:14px"><div class="row space"><h3 style="margin:0">🧘 Cool-down</h3><span class="cnt">5 min</span></div>${day.cool.map(exRow).join('')}</div>`;
   }
   const focus=info.gender==='female'?'Extra focus on glutes, legs and core.':info.gender==='male'?'Extra focus on chest, back, arms and core.':'A balanced mix for the whole body.';
-  return `<div class="title">Fitness plan</div><p class="sub">Your personal week, built from your Settings.</p>${pills('hTab',HAB_TABS,'fitness')}
+  return `${noHead?'':`<div class="title">Fitness plan</div><p class="sub">Your personal week, built from your Settings.</p>${pills('hTab',HAB_TABS,'fitness')}`}
   ${nudge}${chips}${lowNote}
   <div class="card" style="margin-bottom:14px"><div class="row space"><b>This week</b><b>${nDone} / ${nWork}</b></div><div class="bar ${nDone>=nWork?'ok':''}" style="margin-top:8px"><i style="width:${pctOf(nDone,nWork)}%"></i></div><div class="hint" style="margin:8px 0 0">${focus}</div></div>
   ${strip}${body}
@@ -2715,10 +2756,151 @@ function boot(){
 })();
 </script>
 <script>
+/* v2.5 – Android app only. In a normal browser/PWA none of this runs (window.androidBridge is missing),
+   so the web version behaves exactly as before. Keeps an automatic copy of your data in
+   Documents/DailyTrack/dailytrack-data.json so uninstalling the app never means losing history. */
+(function(){
+  var NATIVE=!!window.androidBridge;
+  window.IS_NATIVE=NATIVE;
+  if(!NATIVE)return;
+  var DIR='Documents',FOLDER='DailyTrack',FILE=FOLDER+'/dailytrack-data.json';
+  var FS,FPK,FOP,ready=null,timer=null,st={ok:null,at:0,err:''};
+  function loadCap(){
+    if(ready)return ready;
+    ready=new Promise(function(res,rej){
+      var go=function(){try{
+        FS=Capacitor.registerPlugin('Filesystem');FPK=Capacitor.registerPlugin('FilePicker');FOP=Capacitor.registerPlugin('FileOpener');res()}catch(e){rej(e)}};
+      if(window.Capacitor&&Capacitor.registerPlugin)return go();
+      var s=document.createElement('script');s.src='capacitor.js';s.onload=go;s.onerror=function(){rej(new Error('capacitor.js'))};document.head.appendChild(s);
+    });
+    return ready;
+  }
+  function paint(){var e=document.getElementById('natstat');if(e)e.innerHTML=statTxt()}
+  function statTxt(){
+    if(st.ok===true)return '✅ Auto-saved to <b>'+(st.file||FILE).replace(/^\//,'')+'</b> · '+new Date(st.at).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+    if(st.ok===false)return '⚠️ Could not save the file yet. Tap “Save now” and allow access if asked.';
+    return 'Waiting for the first save…';
+  }
+  async function perm(){
+    try{var p=await FS.checkPermissions();if(p.publicStorage!=='granted')await FS.requestPermissions()}catch(e){}
+  }
+  async function writeNow(force){
+    if(!force&&!hasData())return st.ok;
+    try{
+      await loadCap();
+      var json=JSON.stringify(S,null,2),p=getMeta().mirrorFile||FILE;
+      async function put(path){await FS.writeFile({path:path,data:json,directory:DIR,encoding:'utf8',recursive:true})}
+      try{await put(p)}
+      catch(e1){
+        await perm();
+        try{await put(p)}
+        catch(e2){
+          /* after a reinstall Android may not let the new app overwrite the old file: use a fresh name */
+          var d=new Date(),z=function(x){return String(x).padStart(2,'0')};
+          p=FOLDER+'/dailytrack-data-'+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'-'+z(d.getHours())+z(d.getMinutes())+'.json';
+          await put(p);setMeta({mirrorFile:p});
+        }
+      }
+      st={ok:true,at:Date.now(),err:'',file:p};
+      try{setMeta({lastBackup:Date.now()})}catch(e){}
+    }catch(e){st={ok:false,at:0,err:String(e&&e.message||e)}}
+    paint();
+    return st.ok;
+  }
+  window.__mirror=function(){clearTimeout(timer);timer=setTimeout(writeNow,1500)};
+  document.addEventListener('visibilitychange',function(){if(document.hidden){clearTimeout(timer);writeNow()}});
+  /* ---- restore ---- */
+  function parseBackup(text){
+    var o=JSON.parse(text),obj=function(x){return x&&typeof x==='object'&&!Array.isArray(x)};
+    if(!obj(o)||!Array.isArray(o.habits)||(o.logs!==undefined&&!obj(o.logs))||(o.fin!==undefined&&!obj(o.fin))||(o.notes!==undefined&&!Array.isArray(o.notes)))throw 0;
+    return o;
+  }
+  function b64txt(b){var bin=atob(b),n=bin.length,u=new Uint8Array(n);for(var i=0;i<n;i++)u[i]=bin.charCodeAt(i);return new TextDecoder('utf-8').decode(u)}
+  async function restoreFromPicker(fromStart){
+    try{
+      await loadCap();
+      var r=await FPK.pickFiles({types:['application/json','text/plain','application/octet-stream'],limit:1,readData:true});
+      var f=r.files&&r.files[0];if(!f)return false;
+      var o;try{o=parseBackup(b64txt(f.data))}catch(e){toast('That file is not a Daily Track backup');return false}
+      var cnt=Object.values(o.fin||{}).reduce(function(a,x){return a+(Array.isArray(x)?x.length:0)},0);
+      var sum='This backup has '+o.habits.length+' habits, '+Object.keys(o.logs||{}).length+' logged days, '+cnt+' finance entries and '+(o.notes||[]).length+' notes. ';
+      if(!(await ask('Restore this backup?',sum+(hasData()?'Your current data is kept as a restore point, so you can undo it from Settings.':''),'Restore',false)))return false;
+      if(hasData()){try{localStorage.setItem(PKEY,JSON.stringify({at:Date.now(),data:S}))}catch(e){}}
+      S=Object.assign(clone(DEFAULT),o);fixState();save();applyTheme();renderHero();renderView();toast('Data restored ✓');
+      return true;
+    }catch(e){
+      if(!/cancel/i.test(String(e&&e.message||e)))toast('Could not open the file');
+      return false;
+    }
+  }
+  async function firstRun(){
+    if(hasData()||getMeta().restoreAsked)return;
+    setMeta({restoreAsked:1});
+    if(await ask('Welcome to Daily Track','Is this a fresh start, or are you reinstalling? If you saved a backup file (dailytrack-data.json) earlier you can bring everything back now.','Restore from file',false))await restoreFromPicker(true);
+    else writeNow(true);
+  }
+  /* ---- PDFs: WebView cannot show PDFs or honour "download", so open/save through Android ---- */
+  async function pdfBlob64(href){
+    var r=await fetch(href),b=await r.arrayBuffer(),u=new Uint8Array(b),s='';
+    for(var i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));
+    return btoa(s);
+  }
+  async function pdfAct(a){
+    var href=a.getAttribute('href'),save=a.hasAttribute('download'),name=decodeURIComponent(href.split('/').pop());
+    try{
+      await loadCap();toast(save?'Saving…':'Opening…');
+      var data=await pdfBlob64(href);
+      if(save){
+        var nm=(a.getAttribute('download')||name).replace(/[^A-Za-z0-9._-]+/g,'-');if(!/\.pdf$/i.test(nm))nm+='.pdf';
+        try{await FS.writeFile({path:FOLDER+'/Guides/'+nm,data:data,directory:DIR,recursive:true})}
+        catch(e){await perm();await FS.writeFile({path:FOLDER+'/Guides/'+nm,data:data,directory:DIR,recursive:true})}
+        toast('Saved to Documents/DailyTrack/Guides ✓');
+      }else{
+        await FS.writeFile({path:'view/'+name,data:data,directory:'CACHE',recursive:true});
+        var u=await FS.getUri({path:'view/'+name,directory:'CACHE'});
+        await FOP.open({filePath:u.uri,contentType:'application/pdf',openWithDefault:true});
+      }
+    }catch(e){
+      var m=String(e&&e.message||e);
+      toast(/Activity not found/i.test(m)?'Install a PDF viewer app (e.g. Google Drive PDF Viewer) to open guides':'Could not open the PDF');
+    }
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href$=".pdf"]');
+    if(a){e.preventDefault();e.stopPropagation();pdfAct(a);return}
+    var b=e.target.closest&&e.target.closest('[data-nat]');
+    if(!b)return;
+    if(b.dataset.nat==='save')writeNow(true).then(function(ok){toast(ok?'Saved to Documents/DailyTrack ✓':'Could not save – allow file access and try again')});
+    else if(b.dataset.nat==='restore')restoreFromPicker(false);
+  },true);
+  /* blob downloads (export backup, CSV) do nothing in a WebView: write them to Documents/DailyTrack/Exports instead */
+  window.download=function(name,blob){
+    var fr=new FileReader();
+    fr.onload=async function(){
+      try{
+        await loadCap();
+        var d=String(fr.result).split(',')[1]||'',p=FOLDER+'/Exports/'+String(name).replace(/[^A-Za-z0-9._-]+/g,'-');
+        try{await FS.writeFile({path:p,data:d,directory:DIR,recursive:true})}catch(e){await perm();await FS.writeFile({path:p,data:d,directory:DIR,recursive:true})}
+        toast('Saved to Documents/'+p+' ✓');
+      }catch(e){toast('Could not save the file')}
+    };
+    fr.readAsDataURL(blob);
+  };
+  window.nativeBlock=function(){
+    return '<div class="group"><h4>Phone storage (this app)</h4><div class="card stack" style="gap:10px">'
+      +'<div class="hint" id="natstat" style="margin:0">'+statTxt()+'</div>'
+      +'<button class="btn block" data-nat="save">Save a copy now</button>'
+      +'<button class="btn ghost block" data-nat="restore">Restore from a saved file</button>'
+      +'<div class="hint" style="margin:0">Daily Track saves your data to <b>Documents/DailyTrack</b> (file <b>dailytrack-data.json</b>) by itself after every change. Before you uninstall the app, copy that file somewhere safe (Google Drive, email to yourself or a computer). After reinstalling tap “Restore from a saved file”.</div></div></div>';
+  };
+  loadCap().then(function(){return perm()}).then(function(){writeNow();setTimeout(firstRun,600)}).catch(function(){});
+})();
+</script>
+<script>
 /* PWA: install prompt + offline support (additive; does not touch app data) */
 addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;if(ui.tab==='settings'&&!document.body.classList.contains('locked'))renderView()});
 addEventListener('appinstalled',function(){deferredPrompt=null;try{toast('App installed ✓')}catch(x){}});
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!window.androidBridge){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 </script>
 </body>
 </html>
